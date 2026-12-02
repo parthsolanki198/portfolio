@@ -66,7 +66,7 @@ export default function HowItWorks() {
         </Reveal>
 
         <section className="section" aria-labelledby="flow">
-          <MaskHeading index="01" title="Request flow" id="flow" />
+          <MaskHeading title="Request flow" id="flow" />
           <ol className="flow">
             {flow.map((s, i) => (
               <Reveal key={s.k} from="up" delay={i * 0.08}>
@@ -81,7 +81,7 @@ export default function HowItWorks() {
         </section>
 
         <section className="section" aria-labelledby="guardrails">
-          <MaskHeading index="02" title="Guardrails" id="guardrails" />
+          <MaskHeading title="Guardrails" id="guardrails" />
           <div className="guard-grid">
             {guardrails.map(([t, d], i) => (
               <Reveal key={t} from="scale" delay={(i % 3) * 0.06} className="edu-block">
@@ -93,7 +93,7 @@ export default function HowItWorks() {
         </section>
 
         <section className="section" aria-labelledby="mcp">
-          <MaskHeading index="03" title="Public MCP server" id="mcp" />
+          <MaskHeading title="Public MCP server" id="mcp" />
           <Reveal>
             <p className="hiw-p">
               Recruiters using an AI assistant can connect to my profile directly, instead of copying text around. The
@@ -111,7 +111,7 @@ export default function HowItWorks() {
         </section>
 
         <section className="section" aria-labelledby="evals">
-          <MaskHeading index="04" title="Test results" id="evals" />
+          <MaskHeading title="Test results" id="evals" />
           <Reveal>
             <div className="eval-score">
               <strong className={results.passed === results.total ? "ok" : ""}>{results.passed}/{results.total}</strong>

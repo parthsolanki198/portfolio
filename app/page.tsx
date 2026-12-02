@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   awards,
   certifications,
@@ -64,7 +65,7 @@ export default function Home() {
           <Magnet>
             <a className="btn btn-primary" href="#contact">Get in touch</a>
           </Magnet>
-          <a className="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">View résumé</a>
+          <Link className="btn btn-ghost" href="/resume">View résumé</Link>
           <a className="icon-link" href="#ask">Ask my AI →</a>
           <a className="icon-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
@@ -76,7 +77,6 @@ export default function Home() {
     <Spotlight key={p.title} className="card">
       <div className="card-top">
         <span className="card-ctx">{p.context}</span>
-        {p.status && <span className="status">{p.status}</span>}
       </div>
       <h3>{p.title}</h3>
       <p>{p.description}</p>
@@ -103,7 +103,7 @@ export default function Home() {
 
         {/* About */}
         <section className="wrap section" aria-labelledby="about">
-          <MaskHeading index="01" title="About" id="about" />
+          <MaskHeading title="About" id="about" />
           <div className="about">
             <div className="about-copy">
               <ScrollWords className="about-lead" text={profile.headline} />
@@ -146,20 +146,20 @@ export default function Home() {
 
         {/* Experience */}
         <section className="wrap section" aria-labelledby="experience">
-          <MaskHeading index="02" title="Experience" id="experience" />
+          <MaskHeading title="Experience" id="experience" />
           <Experience roles={experience} />
         </section>
 
         {/* Projects */}
         <section className="wrap section" aria-labelledby="projects">
-          <MaskHeading index="03" title="Things I've built" id="projects" />
+          <MaskHeading title="Things I've built" id="projects" />
           <StackCards items={projectCards} />
           <p className="note">Client work is confidential, so it&apos;s described here rather than linked.</p>
         </section>
 
         {/* Skills */}
         <section className="wrap section" aria-labelledby="skills">
-          <MaskHeading index="04" title="What I work with" id="skills" />
+          <MaskHeading title="What I work with" id="skills" />
           <div className="skills">
             {skills.map((s, i) => (
               <Reveal key={s.group} from="left" delay={i * 0.06}>
@@ -178,7 +178,7 @@ export default function Home() {
 
         {/* Education */}
         <section className="wrap section" aria-labelledby="education">
-          <MaskHeading index="05" title="Education & certifications" id="education" />
+          <MaskHeading title="Education & certifications" id="education" />
           <div className="edu">
             <Reveal from="scale" className="edu-block">
               <h3>{education.degree}</h3>
@@ -198,7 +198,7 @@ export default function Home() {
 
         {/* Ask AI */}
         <section className="wrap section" aria-labelledby="ask">
-          <MaskHeading index="06" title="Ask my AI" id="ask" />
+          <MaskHeading title="Ask my AI" id="ask" />
           <Reveal from="scale">
             <AskAI email={profile.email} />
           </Reveal>
@@ -206,7 +206,6 @@ export default function Home() {
 
         {/* Contact */}
         <section className="wrap section contact" aria-labelledby="contact">
-          <span className="sec-index">07</span>
           <ScrollGrow>
             <h2 id="contact" className="cta-h">Have a backend role in mind?</h2>
           </ScrollGrow>
@@ -226,7 +225,7 @@ export default function Home() {
               {profile.github && (
                 <li><a href={`https://github.com/${profile.github}`} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
               )}
-              <li><a href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a></li>
+              <li><Link href="/resume">Résumé →</Link></li>
             </ul>
           </Reveal>
         </section>

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Allow the documented example (holds no secrets)
 !.env.example
+
+# PDF.js worker, copied from node_modules on install
+/public/pdf.worker.min.mjs

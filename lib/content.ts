@@ -87,7 +87,6 @@ export type Project = {
   context: string;
   description: string;
   stack: string[];
-  status?: "In progress";
 };
 
 export const projects: Project[] = [
@@ -95,24 +94,22 @@ export const projects: Project[] = [
     title: "Moving PDF processing to Quarkus",
     context: "AV Devs Solutions",
     description:
-      "Validation, merging, font embedding, QR scanning and digital delivery are moving from Node.js to Java 17 and Quarkus. Each step runs on Cloud Run and hands work to the next one over Pub/Sub.",
+      "Re-platformed validation, merging, font embedding, QR scanning and digital delivery from Node.js to Java 17 and Quarkus. Each step runs as its own Cloud Run service and hands work to the next over Pub/Sub.",
     stack: ["Java 17", "Quarkus", "Cloud Run", "Pub/Sub"],
   },
   {
     title: "Events for a workflow engine",
     context: "AV Devs Solutions",
     description:
-      "The event layer of a new Quarkus and PostgreSQL workflow engine: publishing and consuming CloudEvents, and replaying the ones that turn up before the event they depend on.",
+      "Event layer for a Quarkus and PostgreSQL workflow engine: publishes and consumes CloudEvents over Pub/Sub, and replays events that arrive before the ones they depend on, so state stays correct.",
     stack: ["Quarkus", "PostgreSQL", "Pub/Sub", "CloudEvents"],
-    status: "In progress",
   },
   {
     title: "Message diagnostics MCP server",
     context: "AV Devs Solutions",
     description:
-      "Instead of digging through logs, engineers and support staff can ask an AI assistant why a message is stuck. The MCP server looks up the message's status and helps diagnose the workflow.",
+      "An internal Model Context Protocol server that lets engineers and support staff ask an AI assistant why a message is stuck. It looks up the message's status and events, replacing manual searches through logs.",
     stack: ["MCP", "TypeScript", "AI agents"],
-    status: "In progress",
   },
   {
     title: "Real-time bidding system",

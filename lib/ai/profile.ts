@@ -21,7 +21,7 @@ export function buildProfileText(): string {
 
   lines.push("\nPROJECTS");
   for (const p of projects) {
-    lines.push(`- ${p.title} (${p.context}${p.status ? `, ${p.status.toLowerCase()}` : ""}): ${p.description} Technologies: ${p.stack.join(", ")}`);
+    lines.push(`- ${p.title} (${p.context}): ${p.description} Technologies: ${p.stack.join(", ")}`);
   }
 
   lines.push("\nSKILLS");

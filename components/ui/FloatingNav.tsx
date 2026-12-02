@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import Link from "next/link";
 import { profile } from "@/lib/content";
 
 const links = [
@@ -34,7 +35,7 @@ export default function FloatingNav() {
       {links.map((l) => (
         <a key={l.href} href={l.href} className="fnav-link">{l.label}</a>
       ))}
-      <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="fnav-cta">Résumé</a>
+      <Link href="/resume" className="fnav-cta">Résumé</Link>
     </motion.nav>
   );
 }

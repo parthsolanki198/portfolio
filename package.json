@@ -6,12 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "evals": "node scripts/run-evals.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "lenis": "^1.3.29",
+    "mcp-handler": "^2.5.0",
+    "motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
